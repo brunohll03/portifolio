@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { ProfileSection } from '@/components/profile-section';
 import { CareerTimeline } from '@/components/career-timeline';
 import { BankLab } from '@/components/bank-lab';
@@ -18,6 +19,12 @@ export const Route = createFileRoute('/')({
 });
 
 function Index() {
+  useEffect(() => {
+    // Open the portfolio at the profile instead of restoring a prior scroll position.
+    // Keep explicit section links such as /#trajetoria working as intended.
+    if (!window.location.hash) window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+  }, []);
+
   return <>
     <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
     <header id="inicio" className="site-header">
