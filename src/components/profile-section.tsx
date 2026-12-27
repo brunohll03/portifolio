@@ -41,7 +41,7 @@ export function ProfileSection() {
         <div className="profile-certification">
           <img className="profile-certification-seal" src="/images/istqb-ctfl-badge.png" alt="Selo ISTQB Certified Tester Foundation Level" loading="lazy" />
           <div className="profile-certification-copy">
-            <span>CERTIFICAÇÃO</span>
+            <span>CERTIFICADO</span>
             <strong>ISTQB® CTFL</strong>
             <small>Certified Tester Foundation Level</small>
           </div>

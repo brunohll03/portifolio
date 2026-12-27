@@ -336,4 +336,5 @@ export const documents = [
   { id: 'conclusao', label: 'Relatório de conclusão', description: 'Progresso, resultados e aprendizados', tag: 'Ciclo 01', content: completion },
   { id: 'grafana', label: 'Grafana', description: 'Painéis e consultas de observabilidade', tag: 'Observabilidade', content: 'Acesse o Grafana Cloud para consultar os painéis e os registros enviados ao Loki.' },
   { id: 'github', label: 'GitHub', description: 'Perfil e projetos públicos', tag: 'Código', content: 'Acesse meu perfil no GitHub para conhecer meus projetos.' },
+  { id: 'automacao', label: 'Automação', description: 'Playwright com Python e CI/CD', tag: 'E2E · CI/CD', content: '' },
 ];

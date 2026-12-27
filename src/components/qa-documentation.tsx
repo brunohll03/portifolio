@@ -1,11 +1,11 @@
 import { isValidElement, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { FileText, ClipboardList, Bug, Map, Calculator, ChartNoAxesCombined, Activity, ArrowUpRight, BookOpen, Github, Gauge } from 'lucide-react';
+import { FileText, ClipboardList, Bug, Map, Calculator, ChartNoAxesCombined, Activity, ArrowUpRight, BookOpen, Github, Gauge, Workflow } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { bugExamples, documents, testScenarios } from '@/data/documentation';
 
-const icons = [ClipboardList, FileText, Map, Calculator, Bug, Gauge, ChartNoAxesCombined, Activity, Github];
+const icons = [ClipboardList, FileText, Map, Calculator, Bug, Gauge, ChartNoAxesCombined, Activity, Github, Workflow];
 function BugReportCards() {
   return <div className="bug-report-list">
     <p className="bug-report-intro"><strong>Contém spoilers.</strong> Cada reporte inclui uma captura da reprodução e seu log local. A simulação não possui backend nem logs de servidor.</p>
@@ -196,6 +196,19 @@ function GitHubCard() {
   </div>;
 }
 
+function AutomationCard() {
+  return <div className="documentation-card-list">
+    <article className="documentation-card grafana-document-card">
+      <span className="grafana-document-label">AUTOMAÇÃO DE TESTES · PLAYWRIGHT + PYTHON</span>
+      <h3>Testes automatizados integrados ao CI/CD</h3>
+      <p>Desenvolvi automações de testes end-to-end com Playwright em Python e integrei a execução ao fluxo de CI/CD com GitHub Actions.</p>
+      <a className="button-primary doc-grafana-link" href="https://github.com/brunohll03/portifolio/actions" target="_blank" rel="noreferrer">
+        Ver workflow no GitHub <ArrowUpRight size={16} />
+      </a>
+    </article>
+  </div>;
+}
+
 export function QADocumentation() {
   return <section id="documentacao" className="section documentation-section">
     <div className="section-heading">
@@ -206,7 +219,7 @@ export function QADocumentation() {
       <div className="doc-aside">
         <div className="doc-aside-icon"><BookOpen size={25} /></div>
         <h3>Um laboratório.<br />Toda a documentação.</h3>
-        <div className="doc-aside-stats"><strong>09</strong><span>documentos e links</span></div>
+        <div className="doc-aside-stats"><strong>10</strong><span>documentos e links</span></div>
         <a href="#laboratorio">Voltar ao laboratório <ArrowUpRight size={14} /></a>
       </div>
       <Accordion type="single" collapsible className="doc-accordion">
@@ -218,7 +231,7 @@ export function QADocumentation() {
               <span className="doc-item-copy"><strong>{doc.label}</strong><small>{doc.description}</small></span>
               <span className="doc-tag">{doc.tag}</span>
             </AccordionTrigger>
-            <AccordionContent>{doc.id === 'bugs' ? <BugReportCards /> : doc.id === 'casos' ? <TestCaseCards /> : doc.id === 'performance' ? <PerformanceDashboard /> : doc.id === 'grafana' ? <GrafanaCard /> : doc.id === 'github' ? <GitHubCard /> : <MarkdownDocumentCard content={doc.content} className={doc.id === 'requisitos' ? 'requirements-document' : doc.id === 'estimativa' ? 'estimate-document' : doc.id === 'plano' ? 'plan-document' : doc.id === 'conclusao' ? 'completion-document' : ''} />}</AccordionContent>
+            <AccordionContent>{doc.id === 'bugs' ? <BugReportCards /> : doc.id === 'casos' ? <TestCaseCards /> : doc.id === 'performance' ? <PerformanceDashboard /> : doc.id === 'grafana' ? <GrafanaCard /> : doc.id === 'github' ? <GitHubCard /> : doc.id === 'automacao' ? <AutomationCard /> : <MarkdownDocumentCard content={doc.content} className={doc.id === 'requisitos' ? 'requirements-document' : doc.id === 'estimativa' ? 'estimate-document' : doc.id === 'plano' ? 'plan-document' : doc.id === 'conclusao' ? 'completion-document' : ''} />}</AccordionContent>
           </AccordionItem>;
         })}
       </Accordion>
