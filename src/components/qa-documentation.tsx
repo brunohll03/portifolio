@@ -8,7 +8,7 @@ import { bugExamples, documents, testScenarios } from '@/data/documentation';
 const icons = [ClipboardList, FileText, Map, Calculator, Bug, Gauge, ChartNoAxesCombined, Activity, Github, Workflow];
 function BugReportCards() {
   return <div className="bug-report-list">
-    <p className="bug-report-intro"><strong>Contém spoilers.</strong> Cada reporte inclui uma captura da reprodução e seu log local. A simulação não possui backend nem logs de servidor.</p>
+    <p className="bug-report-intro"><strong>Contém spoilers.</strong> Os reportes descrevem defeitos ativos do CineQA. Cada um dos dez reportes inclui uma captura de reprodução local no CineQA. O laboratório não gera logs de servidor; os registros abaixo são sintéticos e representam os resultados reproduzidos localmente.</p>
     {bugExamples.map(bug => {
       const severity = bug.severity === 'Crítica' ? 'critica' : bug.severity === 'Média' ? 'media' : bug.severity.toLowerCase();
       return <article className="bug-report-card" key={bug.id}>
@@ -18,7 +18,7 @@ function BugReportCards() {
         </header>
         <p className="bug-report-mapping"><strong>Mapeamento:</strong> {bug.mapping}</p>
         <dl className="bug-report-meta">
-          <div><dt>Aplicação</dt><dd>QA Bank / laboratório bancário 1.0</dd></div>
+          <div><dt>Aplicação</dt><dd>CineQA / portal de cinema 1.0</dd></div>
           <div><dt>Navegador</dt><dd>Chromium</dd></div>
           <div><dt>Sistema operacional</dt><dd>Windows</dd></div>
           <div><dt>Ambiente e tipo</dt><dd>Local / simulado</dd></div>
@@ -29,12 +29,15 @@ function BugReportCards() {
           <section><h4>Resultado atual</h4><p>{bug.actual}</p></section>
         </div>
         <section className="bug-report-evidence" aria-label={`Evidências de ${bug.id}`}>
-          <figure className="bug-report-screenshot">
-            <figcaption><strong>Screenshot do bug</strong><span>01 / 01</span></figcaption>
-            <img src={bug.screenshot} alt={`Screenshot da reprodução de ${bug.id}: ${bug.title}`} loading="lazy" />
-          </figure>
+          {bug.screenshot ? <figure className="bug-report-screenshot">
+            <figcaption><strong>Captura do bug</strong><span>01 / 01</span></figcaption>
+            <img src={bug.screenshot} alt={`Captura da reprodução de ${bug.id}: ${bug.title}`} loading="lazy" />
+          </figure> : <figure className="bug-report-screenshot bug-report-screenshot--pending">
+            <figcaption><strong>Captura pendente</strong><span>Reprodução local</span></figcaption>
+            <p>A captura da reprodução local será exibida neste cartão.</p>
+          </figure>}
           <div className="bug-report-log">
-            <h4>Log correspondente <span>reprodução local</span></h4>
+            <h4>Log de reprodução <span>sintético · local</span></h4>
             <pre><code>{bug.log}</code></pre>
           </div>
         </section>
@@ -144,7 +147,11 @@ function EstimateFormula({ expression }: { expression: string }) {
   }
 
   const leftSide = expression.slice(0, divisionIndex);
-  const denominator = expression.slice(divisionIndex + 3);
+  const denominatorAndResult = expression.slice(divisionIndex + 3);
+  const relationMatch = denominatorAndResult.match(/ (=|≈) /);
+  const relationIndex = relationMatch?.index ?? -1;
+  const denominator = relationIndex === -1 ? denominatorAndResult : denominatorAndResult.slice(0, relationIndex);
+  const result = relationIndex === -1 ? '' : denominatorAndResult.slice(relationIndex);
   const equalsIndex = leftSide.indexOf(' = ');
   const prefix = equalsIndex === -1 ? '' : leftSide.slice(0, equalsIndex + 3);
   const numerator = equalsIndex === -1 ? leftSide : leftSide.slice(equalsIndex + 3);
@@ -155,6 +162,7 @@ function EstimateFormula({ expression }: { expression: string }) {
       <span className="estimate-fraction-numerator"><FormulaText text={numerator} /></span>
       <span className="estimate-fraction-denominator"><FormulaText text={denominator} /></span>
     </span>
+    {result && <span className="estimate-formula-result"><FormulaText text={result} /></span>}
   </div>;
 }
 

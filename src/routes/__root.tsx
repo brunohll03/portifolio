@@ -146,8 +146,9 @@ function RootComponent() {
 
     const handlePointerDown = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (document.querySelector("[role='dialog'][data-state='open']")) return;
       if (event.target instanceof Element && event.target.closest(
-        "input, textarea, select, [contenteditable='true'], [data-no-page-drag]",
+        "[role='dialog'], input, textarea, select, [contenteditable='true'], [data-no-page-drag]",
       )) return;
 
       activeDrag = {
@@ -162,6 +163,11 @@ function RootComponent() {
     const handlePointerMove = (event: PointerEvent) => {
       const drag = activeDrag;
       if (!drag || drag.pointerId !== event.pointerId) return;
+      if (document.querySelector("[role='dialog'][data-state='open']")) {
+        activeDrag = null;
+        document.documentElement.classList.remove("page-dragging");
+        return;
+      }
 
       const deltaY = event.clientY - drag.startY;
       if (!drag.moved && Math.abs(deltaY) < 5) return;

@@ -1,0 +1,118 @@
+.cine-admin-create-button { margin-bottom:8px;padding:7px 9px;border:1px solid rgba(211,179,107,.4);border-radius:4px;color:#e2ca7e;background:#201f1a;font-size:8px;cursor:pointer; }
+.cine-admin-create-form { margin-bottom:10px; }
+.cine-admin-create-form textarea { min-height:55px;resize:vertical;padding:7px;border:1px solid #303b4d;border-radius:4px;outline:0;color:#f0f1f3;background:#0c121c;font:9px var(--cine-font); }
+.cine-admin-create-form>div { display:grid;grid-template-columns:1fr 1fr;gap:7px; }
+.cine-occupancy-list { display:grid;gap:7px; }
+.cine-occupancy-list article { display:grid;grid-template-columns:minmax(130px,1fr) minmax(80px,1.1fr) 70px;align-items:center;gap:10px;padding:9px;border:1px solid #293447;border-radius:4px;background:#111925; }
+.cine-occupancy-list article>span { display:grid;gap:3px; }
+.cine-occupancy-list article>span>strong { font-size:8px;font-weight:500; }
+.cine-occupancy-list article>span>small { color:#9ba6b4;font-size:7px; }
+.cine-occupancy-list article>div { height:6px;overflow:hidden;border-radius:5px;background:#273244; }
+.cine-occupancy-list article>div>i { height:100%;display:block;border-radius:5px;background:linear-gradient(90deg,#82703f,#d6b866); }
+.cine-occupancy-list article>b { color:#e4ce7d;text-align:right;font:8px 'JetBrains Mono',monospace; }
+.cine-occupancy-list article>b>small { color:#929bab;font:7px var(--cine-font); }
+.cine-admin-dashboard { gap:14px; }
+.cine-admin-dashboard>div { gap:8px;min-height:100px;padding:18px;border-radius:8px; }
+.cine-admin-dashboard>div>span { font-size:13px;line-height:1.4; }
+.cine-admin-dashboard>div>strong { font-size:24px; }
+.cine-admin-dashboard>section { margin-top:4px;padding:18px;border-radius:8px; }
+.cine-admin-dashboard>section .cine-eyebrow { font-size:11px; }
+.cine-admin-dashboard>section>p { grid-template-columns:100px minmax(0,1fr) auto;gap:14px;padding:12px 0;font-size:13px; }
+.cine-admin-dashboard>section>p>b { font-size:12px; }
+.cine-admin-dashboard>section>small { font-size:13px; }
+.cine-admin-movies,.cine-admin-sessions { grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:20px; }
+.cine-admin-create-button { margin-bottom:12px;padding:10px 14px;font-size:13px; }
+.cine-admin-movie-list { gap:10px; }
+.cine-admin-movie-list>div { grid-template-columns:54px minmax(0,1fr) auto;gap:12px;padding:10px;border-radius:7px; }
+.cine-admin-movie-list>div>span { gap:5px; }
+.cine-admin-movie-list>div>span>strong { font-size:14px; }
+.cine-admin-movie-list>div>span>small { font-size:12px; }
+.cine-admin-movie-list>div>button { padding:8px 12px;font-size:12px; }
+.cine-admin-edit { padding:18px;border-radius:8px; }
+.cine-admin-edit h2 { margin-bottom:14px;font-size:18px; }
+.cine-admin-edit>label { gap:8px;margin:16px 0;font-size:13px; }
+.cine-admin-edit input,.cine-admin-edit select { height:44px;padding-inline:12px;font-size:14px; }
+.cine-admin-create-form textarea { min-height:100px;padding:10px;font-size:14px; }
+.cine-admin-create-form>div { gap:12px; }
+.cine-admin-edit .cine-button { min-height:44px;margin-top:10px;font-size:13px; }
+.cine-session-admin-list { max-height:none;overflow:visible;border-radius:8px; }
+.cine-session-admin-list>div { gap:12px;padding:12px; }
+.cine-session-admin-list>div>span { gap:5px; }
+.cine-session-admin-list b { font-size:13px; }
+.cine-session-admin-list small { font-size:12px; }
+.cine-session-admin-list button { width:34px;height:34px; }
+.cine-admin-table { border-radius:8px; }
+.cine-admin-table__row { min-width:680px;gap:14px;padding:14px 16px;font-size:13px;line-height:1.45; }
+.cine-admin-table__row.is-header { font-size:12px;letter-spacing:.5px; }
+.cine-admin-table__row.cine-user-row { min-width:650px; }
+.cine-user-row select { padding:8px 10px;font-size:12px; }
+.cine-reservations { min-height:100%;padding:28px clamp(20px,4vw,56px) 48px; }
+.cine-reservations .cine-page-head { margin-bottom:22px; }
+.cine-reservations .cine-page-head>span { font-size:11px; }
+.cine-reservations .cine-page-head h1 { font-size:clamp(26px,2.2vw,34px); }
+.cine-reservation-list { gap:14px; }
+.cine-reservation { grid-template-columns:92px minmax(0,1fr) auto;gap:18px;padding:16px;border-radius:8px; }
+.cine-reservation .cine-poster>strong { font-size:10px; }
+.cine-reservation__copy h2 { margin:7px 0;font-size:18px; }
+.cine-reservation__copy p { margin:5px 0;font-size:13px;line-height:1.5; }
+.cine-reservation__copy small { display:block;margin-top:8px;font-size:12px; }
+.cine-status { padding:5px 8px;font-size:11px; }
+.cine-cancel-button { gap:7px;padding:10px 13px;font-size:12px; }
+.cine-empty { min-height:220px;gap:14px;padding:30px;font-size:14px; }
+.cine-empty>strong { font-size:17px; }
+.cine-user-row { grid-template-columns:1fr 1.5fr 1fr .8fr; }
+.cine-user-row select { max-width:100%;padding:4px;border:1px solid #354052;border-radius:3px;color:#d5d9df;background:#111925;font-size:7px; }
+.cine-browser__content--scrollable .cine-app { min-height:100%; }
+.cine-browser__content--scrollable .cine-site-nav { position:sticky;top:0;z-index:5; }
+.cine-admin { min-height:100%;padding:28px clamp(20px,4vw,56px) 48px; }
+.cine-admin .cine-page-head { margin-bottom:22px; }
+.cine-admin .cine-page-head>span { font-size:11px; }
+.cine-admin .cine-page-head h1 { font-size:clamp(26px,2.2vw,34px); }
+.cine-admin .cine-page-head>p { font-size:14px; }
+.cine-admin-tabs { flex-wrap:wrap;gap:8px;margin-bottom:22px;padding-bottom:12px; }
+.cine-admin-tabs button { padding:10px 14px;font-size:13px; }
+.cine-occupancy-list { gap:10px; }
+.cine-occupancy-list article { grid-template-columns:minmax(180px,1.1fr) minmax(120px,1fr) 110px;gap:16px;padding:14px 16px;border-radius:8px; }
+.cine-occupancy-list article>span>strong { font-size:15px;line-height:1.35; }
+.cine-occupancy-list article>span>small { font-size:12px;line-height:1.5; }
+.cine-occupancy-list article>div { height:10px; }
+.cine-occupancy-list article>b { font-size:14px; }
+.cine-occupancy-list article>b>small { font-size:12px; }
+@media(max-width:620px) {
+  .cine-admin { padding:20px 14px 32px; }
+  .cine-admin .cine-page-head { margin-bottom:16px; }
+  .cine-admin .cine-page-head>p { font-size:12px; }
+  .cine-admin-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cine-admin-tabs button { min-height:40px;padding:9px 8px;font-size:12px; }
+  .cine-occupancy-list article { grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px; }
+  .cine-occupancy-list article>span>strong { font-size:14px; }
+  .cine-occupancy-list article>span>small { font-size:11px; }
+  .cine-occupancy-list article>div { grid-column:1/-1;grid-row:2;height:9px; }
+  .cine-occupancy-list article>b { font-size:13px; }
+  .cine-admin-dashboard { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+  .cine-admin-dashboard>div { min-height:88px;padding:12px; }
+  .cine-admin-dashboard>div>span { font-size:11px; }
+  .cine-admin-dashboard>div>strong { font-size:20px; }
+  .cine-admin-dashboard>section { padding:13px; }
+  .cine-admin-dashboard>section>p { grid-template-columns:78px minmax(0,1fr);gap:8px;font-size:12px; }
+  .cine-admin-dashboard>section>p>strong { grid-column:2; }
+  .cine-admin-movies,.cine-admin-sessions { grid-template-columns:minmax(0,1fr);gap:14px; }
+  .cine-admin-edit { order:-1; }
+  .cine-admin-movie-list>div { grid-template-columns:46px minmax(0,1fr) auto;gap:9px;padding:8px; }
+  .cine-admin-movie-list>div>span>strong { font-size:13px; }
+  .cine-admin-movie-list>div>span>small { font-size:11px; }
+  .cine-admin-table__row { min-width:620px;padding:12px;font-size:12px; }
+  .cine-reservations { padding:20px 14px 32px; }
+  .cine-reservations .cine-page-head { margin-bottom:16px; }
+  .cine-reservation-list { gap:10px; }
+  .cine-reservation { grid-template-columns:72px minmax(0,1fr);gap:10px;padding:11px; }
+  .cine-reservation .cine-poster>strong { font-size:8px; }
+  .cine-reservation__copy h2 { margin:5px 0;font-size:15px; }
+  .cine-reservation__copy p { margin:4px 0;font-size:11px; }
+  .cine-reservation__copy small { margin-top:6px;font-size:10px; }
+  .cine-status { padding:4px 6px;font-size:10px; }
+  .cine-cancel-button { grid-column:2;justify-self:start;padding:8px 10px;font-size:11px; }
+  .cine-empty { min-height:180px;padding:20px;font-size:12px; }
+  .cine-empty>strong { font-size:15px; }
+}
+@media(max-width:620px) { .cine-occupancy-list article { grid-template-columns:1fr 55px; }.cine-occupancy-list article>div { grid-column:1/-1;grid-row:2; }.cine-user-row { grid-template-columns:1fr 1.1fr 1fr .7fr; } }

@@ -2,16 +2,16 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { ProfileSection } from '@/components/profile-section';
 import { CareerTimeline } from '@/components/career-timeline';
-import { BankLab } from '@/components/bank-lab';
+import { CineQA } from '@/components/cineqa/cineqa';
 import { QADocumentation } from '@/components/qa-documentation';
 import { portfolioName } from '@/data/career';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: 'Bruno Lima — Portfólio de QA & Laboratório de Bugs' },
-    { name: 'description', content: 'Uma trajetória em qualidade de software, um laboratório bancário simulado e documentação completa de QA para praticar testes.' },
+    { name: 'description', content: 'Uma trajetória em qualidade de software, um laboratório de cinema simulado e documentação de QA para praticar testes.' },
     { property: 'og:title', content: 'Bruno Lima — Qualidade além do óbvio' },
-    { property: 'og:description', content: 'Explore minha trajetória, encontre bugs em um banco simulado e conheça o raciocínio por trás dos testes.' },
+    { property: 'og:description', content: 'Explore minha trajetória, encontre bugs em um cinema simulado e conheça o raciocínio por trás dos testes.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
@@ -41,7 +41,7 @@ function Index() {
     <main id="conteudo">
       <ProfileSection />
       <CareerTimeline />
-      <BankLab />
+      <CineQA />
       <QADocumentation />
     </main>
   </>;

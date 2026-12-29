@@ -103,6 +103,8 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 .bug-report-screenshot figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; color: var(--foreground); font-size: 10px; }
 .bug-report-screenshot figcaption span { color: var(--muted-foreground); font: 8px 'JetBrains Mono',monospace; letter-spacing: .5px; }
 .bug-report-screenshot img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; object-position: top center; border: 1px solid var(--border); border-radius: 5px; background: #080b09; }
+.bug-report-screenshot--pending { min-height: 72px; padding: 10px; border: 1px dashed var(--border); border-radius: 5px; background: var(--code-bg); }
+.bug-report-screenshot--pending p { margin: 12px 0 0; color: var(--muted-foreground); font-size: 9px; line-height: 1.5; }
 .bug-report-log { min-width: 0; }
 .bug-report-log h4 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 7px; color: var(--foreground); font-size: 10px; font-weight: 600; }
 .bug-report-log h4 span { color: var(--muted-foreground); font-size: 8px; font-weight: 400; }
@@ -367,17 +369,27 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
   margin: 15px auto;
   padding: 15px 22px;
   border: 1px solid #dbe6f1;
-  border-radius: 5px;
-  background: #f8fafc;
+  border-radius: 7px;
+  background: #ffffff;
   color: #2563eb;
   box-shadow: 0 4px 14px rgb(37 99 235 / 6%);
-  font: italic 600 16px/1.3 Georgia, 'Times New Roman',serif;
+  font: italic 600 18px/1.35 Georgia, 'Times New Roman',serif;
   text-align: center;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
 .documentation-section .estimate-formula-prefix {
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+.documentation-section .estimate-formula--fraction {
+  flex-wrap: nowrap;
+}
+
+.documentation-section .estimate-formula-result {
+  color: #2563eb;
   white-space: nowrap;
 }
 
@@ -1464,6 +1476,26 @@ html.page-dragging * {
   body,
   body * {
     cursor: none !important;
+  }
+
+  .cineqa-lab,
+  .cineqa-lab *,
+  .cineqa-dialog,
+  .cineqa-dialog *,
+  .cine-browser,
+  .cine-browser * {
+    cursor: auto !important;
+  }
+
+  .cineqa-lab button,
+  .cineqa-lab a,
+  .cine-browser button,
+  .cine-browser a {
+    cursor: pointer !important;
+  }
+
+  .cineqa-dialog > button {
+    cursor: default !important;
   }
 
   .bug-cursor {

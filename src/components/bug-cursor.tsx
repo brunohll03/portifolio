@@ -11,7 +11,7 @@ export function BugCursor() {
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
       const target = event.target;
-      const overLab = target instanceof Element && target.closest('.lab-section .bank-shell, .lab-select-content');
+      const overLab = target instanceof Element && target.closest('.cineqa-lab, .cine-browser, .cineqa-dialog');
       cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
       cursor.classList.toggle('bug-cursor--hidden', Boolean(overLab));
       cursor.classList.add('bug-cursor--visible');
