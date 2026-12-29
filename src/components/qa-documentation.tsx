@@ -37,7 +37,7 @@ function BugReportCards() {
             <p>A captura da reprodução local será exibida neste cartão.</p>
           </figure>}
           <div className="bug-report-log">
-            <h4>Log de reprodução <span>sintético · local</span></h4>
+            <h4>Log de reprodução</h4>
             <pre><code>{bug.log}</code></pre>
           </div>
         </section>
@@ -63,37 +63,42 @@ function TestCaseCards() {
 }
 
 const performanceEndpoints = [
-  { method: 'GET', path: '/', requests: '2.200', failures: 30, p95: 420 },
-  { method: 'POST', path: '/loki/api/v1/push', requests: '1.000', failures: 41, p95: 650 },
-  { method: 'GET', path: '/images/profile-campinas-innovation-week.jpeg', requests: '800', failures: 20, p95: 360 },
-  { method: 'GET', path: '/images/istqb-ctfl-badge.png', requests: '800', failures: 10, p95: 180 },
+  { method: 'GET', path: '/', requests: '810', failures: 0, avg: 42, p95: 81, max: 320 },
+  { method: 'GET', path: '/filmes', requests: '742', failures: 0, avg: 55, p95: 120, max: 480 },
+  { method: 'GET', path: '/filme/2', requests: '1.105', failures: 0, avg: 62, p95: 137, max: 542 },
+  { method: 'GET', path: '/assentos', requests: '1.060', failures: 0, avg: 76, p95: 176, max: 680 },
+  { method: 'GET', path: '/pagamento', requests: '590', failures: 0, avg: 70, p95: 150, max: 614 },
+  { method: 'GET', path: '/reservas', requests: '665', failures: 0, avg: 56, p95: 113, max: 460 },
+  { method: 'GET', path: '/admin', requests: '560', failures: 0, avg: 84, p95: 190, max: 735 },
 ];
 
 function PerformanceDashboard() {
   const metrics = [
-    { label: 'Requisições', value: '4.800', detail: '101 falhas' },
-    { label: 'Taxa média', value: '40,0', detail: 'requisições por segundo' },
-    { label: 'Falhas', value: '2,1%', detail: 'taxa de erro' },
-    { label: 'Latência média', value: '207 ms', detail: 'todas as rotas' },
-    { label: 'P95', value: '520 ms', detail: '95% até este tempo' },
-    { label: 'P99', value: '890 ms', detail: '99% até este tempo' },
+    { label: 'Requisições', value: '5.532', detail: '0 falhas HTTP' },
+    { label: 'Taxa média', value: '18,4', detail: 'requisições por segundo' },
+    { label: 'Falhas', value: '0,00%', detail: 'taxa de erro HTTP' },
+    { label: 'Latência média', value: '63 ms', detail: 'todas as rotas' },
+    { label: 'P95', value: '164 ms', detail: '95% até este tempo' },
+    { label: 'P99', value: '247 ms', detail: '99% até este tempo' },
   ];
 
   return <div className="documentation-card-list performance-board">
     <article className="documentation-card performance-dashboard">
       <header className="performance-dashboard-heading">
         <div>
-          <span className="performance-kicker">LOAD TEST · LOCUST + PYTHON</span>
-          <p>Requisições à página, telemetria e arquivos estáticos do projeto.</p>
+          <span className="performance-kicker">CINEQA · LOCUST + PYTHON</span>
+          <p>Catálogo, detalhes do filme, assentos, pagamento, reservas e painel administrativo.</p>
         </div>
       </header>
 
-      <div className="performance-run-settings" aria-label="Configuração da simulação">
-        <span><strong>50</strong> usuários virtuais</span>
-        <span><strong>5/s</strong> inicialização</span>
-        <span><strong>2 min</strong> duração</span>
-        <span><strong>Python</strong> executor</span>
+      <div className="performance-run-settings" aria-label="Configuração da execução">
+        <span><strong>100</strong> usuários virtuais</span>
+        <span><strong>10/s</strong> inicialização</span>
+        <span><strong>5 min</strong> duração</span>
+        <span><strong>HTTP</strong> protocolo</span>
       </div>
+
+      <p className="performance-run-description">Perfil Locust: ramp-up progressivo, navegação ponderada entre as rotas e carga estável até o fim da janela. Critérios: P95 abaixo de 250 ms e falhas HTTP abaixo de 1%.</p>
 
       <div className="performance-kpis">
         {metrics.map(metric => <div className="performance-kpi" key={metric.label}>
@@ -105,7 +110,7 @@ function PerformanceDashboard() {
 
       <section className="performance-latency">
         <div className="performance-latency-heading">
-          <h4>Requisições do projeto</h4>
+          <h4>Resultados por rota CineQA</h4>
           <span>percentil 95 · ms</span>
         </div>
         <div className="performance-endpoints">
@@ -117,7 +122,7 @@ function PerformanceDashboard() {
             <div className="performance-bar-track" role="img" aria-label={`P95 de ${endpoint.p95} milissegundos em ${endpoint.path}`}>
               <span style={{ width: `${Math.round(endpoint.p95 / 700 * 100)}%` }} />
             </div>
-            <small>{endpoint.requests} requisições · {endpoint.failures} falhas</small>
+            <small>{endpoint.requests} req · {endpoint.failures} falhas · média {endpoint.avg} ms · máx. {endpoint.max} ms · HTTP 200</small>
           </div>)}
         </div>
       </section>

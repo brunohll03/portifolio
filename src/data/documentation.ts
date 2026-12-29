@@ -242,72 +242,58 @@ Registrar horas por atividade e casos executados. Reestimar se o escopo aumentar
 ## Conclusão
 O esforço preliminar para avaliar os 13 requisitos e executar os 25 casos do CineQA é de **40 horas**, com faixa de referência de **32 a 48 horas** e confiança **média**. A estimativa é destinada ao laboratório e ao portfólio.
 `;
-const completion = `# RELATÓRIO DE TESTE
-## 1. RELATÓRIO DE PROGRESSO DO TESTE
-### 1.1 Identificação
-Projeto QA Bank; versão 1.0; ciclo 01; período 21–25/12/2026; emissão de progresso 23/12/2026; responsável Analista QA.
-### 1.2 Progresso do Teste
-**Dentro do prazo.** 12/20 casos executados (60%), frente a 60% planejados. Desvio de execução: 0 ponto percentual.
-### 1.3 Desvios do Plano
-Nenhum desvio de prazo; validação adicional de centavos incluída no escopo existente.
-### 1.4 Impedimentos e Ações
-| Impedimento | Impacto | Ação tomada | Status |
-| --- | --- | --- | --- |
-| Saldo alterado entre cenários | Contaminação de dados | Reiniciar antes de cada caso | Resolvido |
-| Consulta ao gabarito antes da exploração | Viés no teste | Separar execução e conferência | Controlado |
-### 1.5 Métricas de Teste
-Planejados 20; executados 12; aprovados 7; reprovados 5; taxa de sucesso 7/12 = **58,33%**. Defeitos encontrados 5; corrigidos 0; em aberto 5.
-### 1.6 Riscos
-${riskTable}
-### 1.7 Próximos Passos
-Executar os 8 casos restantes, conferir severidade, concluir evidências e comunicar resultado.
+const completion = `# RELATÓRIO DE TESTE — CINEQA
+## 1. Identificação
+Projeto: CineQA — portal de cinema fictício. Versão: 1.0. Ciclo: 01. Ambiente: execução local em Chromium e Windows, com dados mantidos no navegador.
 
----
+## 2. Resumo da avaliação
+O ciclo cobriu as jornadas de catálogo e busca, detalhes de filmes, seleção de sessões e poltronas, checkout, reservas e administração. A documentação contém 13 requisitos e 25 casos de teste. Dez defeitos ativos foram reproduzidos e registrados com capturas de tela.
 
-## 2. RELATÓRIO DE CONCLUSÃO DO TESTE
-### 2.1 Identificação
-Projeto QA Bank; release 1.0; nível sistema/aceitação, com suporte de componente; conclusão 25/12/2026; responsável Analista QA.
-### 2.2 Resumo do Teste
-20 casos de login, recuperação, operações, extrato, autorização e navegação. Tipos: funcional, segurança e usabilidade; observação de resposta local. Ambiente: Chromium e Windows, computador e celular.
-### 2.3 Avaliação da Qualidade do Produto
-Critérios de saída de execução: **sim** (100% dos casos). Critérios de segurança bancária: **não**. Qualidade suficiente para treino isolado; inadequada para banco real. Pontos positivos: jornadas simples e reprodução clara. Problemas: saldo, credenciais, extrato e autorização.
-### 2.4 Desvios do Plano de Teste
-Cronograma: nenhum. Esforço: 40 h previstas e 40 h realizadas. Cobertura: 20/20 casos e 9/9 requisitos abordados.
-### 2.5 Impedimentos e Soluções
-| Impedimento | Solução aplicada | Impacto |
+## 3. Resultados consolidados
+| Indicador | Resultado |
+| --- | ---: |
+| Requisitos documentados | 13 |
+| Casos de teste especificados | 25 |
+| Defeitos reproduzidos e documentados | 10 |
+| Capturas de evidência anexadas | 10 |
+| Defeitos críticos | 2 |
+| Defeitos altos | 6 |
+| Defeitos médios | 2 |
+| Defeitos baixos | 0 |
+| Defeitos corrigidos neste ciclo | 0 |
+| Defeitos ainda ativos | 10 |
+
+Os dez defeitos ativos correspondem aos registros CIN-01 a CIN-10 na aba **Bugs encontrados**. A contagem de reproduções documentadas não representa a execução integral dos 25 casos.
+
+## 4. Avaliação da qualidade
+As jornadas principais estão disponíveis para exploração e permitem observar comportamento de cadastro, autenticação, seleção de lugares, cálculo de tarifas, pagamento e consulta de reservas. Os defeitos de autorização, exposição de reservas, integridade de poltronas e emissão após pagamento recusado impedem considerar o produto pronto para uso real.
+
+O CineQA está adequado como laboratório local para prática de QA, análise de risco, reprodução de falhas e documentação de evidências. Os defeitos permanecem ativos por fazerem parte do desafio de teste.
+
+## 5. Desvios, impedimentos e limitações
+| Item | Efeito na avaliação | Tratamento |
 | --- | --- | --- |
-| Estado compartilhado entre casos | Reinício a cada cenário | Elimina interferência |
-| Ausência de banco real | Manter escopo simulado | Sem validação de infraestrutura |
-### 2.6 Métricas Consolidadas
-| Métrica | Resultado ilustrativo |
-| --- | --- |
-| Total de casos | 20 |
-| Executados | 20 |
-| Aprovados | 9 |
-| Reprovados | 11 |
-| Taxa de sucesso | 45% |
-| Cobertura de execução | 100% |
-| Total de defeitos | 11 |
-| Críticos | 2 |
-| Altos | 5 |
-| Médios | 3 |
-| Baixos | 1 |
-| Resolvidos | 0 |
-| Pendentes | 11 |
-### 2.7 Riscos e Defeitos Pendentes
-BUG-01 a BUG-11 permanecem abertos por decisão pedagógica. Críticos: recuperação de senha e acesso à conta alheia. Proibir qualquer uso com dados ou dinheiro reais.
-### 2.8 Lições Aprendidas
-Funcionou: casos independentes, limites numéricos e análise de autorização. Melhorar: versões do ambiente e evidências por caso. Recomendação: explorar antes de consultar gabarito e repetir em outro navegador.
-### 2.9 Conclusão
-**Pronto para liberação como banco real: não.** Como laboratório isolado: sim, condicionado à sinalização de simulação e uso exclusivo de dados fictícios. Os defeitos não foram corrigidos porque constituem o exercício.
+| Dados e sessão armazenados no navegador | Estado anterior pode influenciar execuções seguintes | Conferir a sessão e os dados locais antes de cada cenário |
+| Ausência de backend e banco de produção | Não é possível avaliar persistência, concorrência ou disponibilidade de serviços reais | Manter a avaliação no comportamento local do portal |
+| Pagamento sem gateway financeiro | Não há autorização, liquidação ou estorno real | Avaliar somente a interface e as transições demonstrativas |
+| Rotas do portal servidas pela aplicação local | A carga HTTP mede respostas das rotas web, não processamento de APIs de negócio | Interpretar os indicadores da aba Performance dentro desse escopo |
 
-## 3. Público-Alvo e Comunicação
-| Público | Necessidade de Informação | Nível de Detalhe |
-| --- | --- | --- |
-| Equipe técnica | Passos, entradas, evidências e OWASP | Alto |
-| Gestão | Prazo, esforço, riscos e métricas | Médio |
-| Negócio | Adequação ao treino e impedimento de uso real | Resumo |
-Frequência: progresso diário, conclusão no encerramento. Formalidade: reportes estruturados e linguagem objetiva.
+## 6. Riscos e defeitos pendentes
+Permanecem abertos os dez defeitos do ciclo. Os riscos mais altos envolvem acesso administrativo sem autenticação, login com credenciais incorretas, exposição de reservas após logout e emissão de ingresso após pagamento recusado. A seleção de poltronas ocupadas, a troca de sessão, a cobrança de meia-entrada, os cliques repetidos e o cancelamento também precisam de correção antes de qualquer uso produtivo.
+
+## 7. Próximos passos
+1. Corrigir os defeitos de autenticação, autorização e privacidade.
+2. Proteger a disponibilidade de poltronas e limpar a seleção ao trocar sessão.
+3. Ajustar o cálculo da meia-entrada e tornar o checkout idempotente.
+4. Vincular a confirmação da reserva ao resultado do pagamento e liberar poltronas canceladas.
+5. Executar os 25 casos em ambiente controlado, registrar aprovações e reprovações e retestar cada correção.
+6. Se o sistema ganhar backend, repetir a avaliação com APIs, persistência e concorrência reais.
+
+## 8. Conclusão
+O ciclo documentou a cobertura prevista e reproduziu dez defeitos deliberados com evidência visual. O CineQA pode ser usado para treinamento e demonstração local. A liberação para produção não é recomendada enquanto os defeitos críticos e altos permanecerem ativos e enquanto não houver validação dos serviços de backend e pagamento.
+
+## 9. Comunicação
+O relatório atende equipes de QA e desenvolvimento com passos e evidências; apresenta à gestão cobertura, impacto e riscos pendentes. A revisão deve ocorrer após as correções e o reteste do conjunto de 25 casos.
 `;
 
 export const documents = [

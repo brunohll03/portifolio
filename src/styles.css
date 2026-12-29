@@ -552,6 +552,13 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
   font-weight: 600;
 }
 
+.performance-run-description {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
 .performance-kpis {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -691,6 +698,10 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 
   .performance-run-settings span {
     padding: 8px;
+  }
+
+  .performance-run-description {
+    font-size: 10px;
   }
 
   .performance-kpis {
