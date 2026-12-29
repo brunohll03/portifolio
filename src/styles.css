@@ -1256,9 +1256,8 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 .profile-skill-tags > .profile-skill-tag--orange { border-color: #9a3412; background: #c2410c; }
 .profile-skill-tags > .profile-skill-tag--indigo { border-color: #3730a3; background: #4338ca; }
 
-body,
-body * {
-  cursor: url('/images/bug-cursor.svg') 14 14, auto !important;
+.bug-cursor {
+  display: none;
 }
 
 .lab-section .bank-shell,
@@ -1510,6 +1509,7 @@ html.page-dragging * {
   }
 
   .bug-cursor {
+    display: block;
     position: fixed;
     top: 0;
     left: 0;

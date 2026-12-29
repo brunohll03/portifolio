@@ -38,6 +38,12 @@ export function VirtualBrowser({ url, canBack, canForward, expanded, scrollable 
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (disposed) return;
+        const isMobile = window.matchMedia('(max-width: 620px)').matches;
+        if (isMobile) {
+          page.style.zoom = '';
+          page.style.width = '100%';
+          return;
+        }
         const navHeight = app.querySelector<HTMLElement>('.cine-site-nav')?.offsetHeight ?? 0;
         const noticeHeight = app.querySelector<HTMLElement>('.cine-notice')?.offsetHeight ?? 0;
         const availableHeight = Math.max(1, content.clientHeight - navHeight - noticeHeight);

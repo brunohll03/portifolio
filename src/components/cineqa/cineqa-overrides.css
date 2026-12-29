@@ -135,3 +135,73 @@
   .cine-home+.cine-app-footer { min-height: 25px; padding: 5px 10px; font-size: 5px; }
   .cineqa-dialog-layout { grid-template-rows: minmax(0, 1fr); }
 }
+
+/* On phones, let the CineQA window use the full viewport and scroll its own pages. */
+@media (max-width: 620px) {
+  .cineqa-dialog,
+  .cineqa-dialog.is-expanded {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    transform: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .cineqa-dialog > button {
+    top: max(5px, env(safe-area-inset-top)) !important;
+    right: max(6px, env(safe-area-inset-right)) !important;
+    width: 34px;
+    height: 34px;
+  }
+
+  .cineqa-dialog-layout {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .cineqa-browser-wrap {
+    min-width: 0;
+    min-height: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .cine-browser { border-radius: 0; }
+  .cine-browser__tab { height: 36px; flex-basis: 36px; padding-right: 44px; }
+  .cine-browser__toolbar { height: 48px; flex-basis: 48px; gap: 2px; padding-inline: 5px; }
+  .cine-browser__toolbar > button { width: 34px; min-width: 34px; height: 38px; }
+  .cine-browser__address { height: 36px; margin-inline: 2px; }
+  .cine-browser__address input { font-size: 11px; }
+  .cine-browser__address button { min-width: 30px; min-height: 32px; font-size: 11px; }
+  .cine-browser__content { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .cine-browser__status { padding-inline: 8px; font-size: 9px; }
+
+  .cine-app { font-size: 14px; }
+  .cine-site-nav { height: auto; min-height: 54px; gap: 8px; padding: 6px 10px; }
+  .cine-logo { flex: 0 0 auto; }
+  .cine-logo > b { font-size: 14px; }
+  .cine-site-nav nav { min-width: 0; gap: 4px; }
+  .cine-site-nav nav button,
+  .cine-nav-account > button { min-height: 36px; padding: 7px 4px; font-size: 10px; }
+  .cine-nav-account { gap: 3px; }
+  .cine-nav-account .cine-nav-signup { padding-inline: 7px; }
+  .cine-home .cine-hero { min-height: 190px; padding: 18px 14px; }
+  .cine-home .cine-hero h1 { font-size: clamp(23px, 7vw, 30px); }
+  .cine-home .cine-hero__copy > p { max-width: 70%; font-size: 11px; }
+  .cine-home .cine-kicker { font-size: 9px; }
+  .cine-home .cine-home-row h2 { font-size: 16px; }
+  .cine-home .cine-home-drag-hint { font-size: 8px; }
+  .cine-home .cine-movie-card > strong { font-size: 11px; }
+  .cine-home .cine-movie-card__meta { font-size: 9px; }
+  .cine-home .cine-movie-card > small { display: block; font-size: 8px; }
+  .cine-browser .cine-catalog .cine-page-head h1,
+  .cine-page-head h1 { font-size: 23px; }
+  .cine-browser .cine-catalog .cine-page-head > p,
+  .cine-page-head > p { font-size: 12px; }
+  .cine-browser .cine-catalog .cine-movie-card > strong { font-size: 12px; }
+  .cine-browser .cine-catalog .cine-movie-card__meta { font-size: 9px; }
+}
