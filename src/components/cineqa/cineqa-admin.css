@@ -44,7 +44,7 @@
 .cine-admin-table { border-radius:8px; }
 .cine-admin-table__row { min-width:680px;gap:14px;padding:14px 16px;font-size:13px;line-height:1.45; }
 .cine-admin-table__row.is-header { font-size:12px;letter-spacing:.5px; }
-.cine-admin-table__row.cine-user-row { min-width:650px; }
+.cine-admin-table__row.cine-user-row { min-width:1020px; }
 .cine-user-row select { padding:8px 10px;font-size:12px; }
 .cine-reservations { min-height:100%;padding:28px clamp(20px,4vw,56px) 48px; }
 .cine-reservations .cine-page-head { margin-bottom:22px; }
@@ -60,7 +60,7 @@
 .cine-cancel-button { gap:7px;padding:10px 13px;font-size:12px; }
 .cine-empty { min-height:220px;gap:14px;padding:30px;font-size:14px; }
 .cine-empty>strong { font-size:17px; }
-.cine-user-row { grid-template-columns:1fr 1.5fr 1fr .8fr; }
+.cine-user-row { grid-template-columns:1.05fr 1.45fr 1.1fr 1.1fr .9fr .55fr; }
 .cine-user-row select { max-width:100%;padding:4px;border:1px solid #354052;border-radius:3px;color:#d5d9df;background:#111925;font-size:7px; }
 .cine-browser__content--scrollable .cine-app { min-height:100%; }
 .cine-browser__content--scrollable .cine-site-nav { position:sticky;top:0;z-index:5; }
@@ -115,4 +115,4 @@
   .cine-empty { min-height:180px;padding:20px;font-size:12px; }
   .cine-empty>strong { font-size:15px; }
 }
-@media(max-width:620px) { .cine-occupancy-list article { grid-template-columns:1fr 55px; }.cine-occupancy-list article>div { grid-column:1/-1;grid-row:2; }.cine-user-row { grid-template-columns:1fr 1.1fr 1fr .7fr; } }
+@media(max-width:620px) { .cine-occupancy-list article { grid-template-columns:1fr 55px; }.cine-occupancy-list article>div { grid-column:1/-1;grid-row:2; }.cine-user-row { grid-template-columns:1.05fr 1.45fr 1.1fr 1.1fr .9fr .55fr; } }
