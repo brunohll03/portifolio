@@ -264,7 +264,11 @@ export function CineQA() {
     if (username.length < 3) return 'O usuário deve ter pelo menos 3 caracteres.';
     if (!data.bugs['CIN-01'] && data.users.some(item => item.email.toLowerCase() === email || (item.username ?? item.email.split('@')[0]).toLowerCase() === username || item.cpf?.replace(/\D/g, '') === cpf)) return 'E-mail, usuário ou CPF já cadastrado.';
     const newUser: CineUser = { id: `user-${crypto.randomUUID()}`, name: name.trim(), email, username, cpf, password, role: 'customer' };
-    setData(current => ({ ...current, users: [...current.users, newUser] })); setNotice('Cadastro realizado. Entre com sua nova conta.'); navigate('/login'); return 'Conta criada com sucesso. Agora entre para reservar.';
+    setData(current => ({ ...current, users: [...current.users, newUser] }));
+    navigate('/login');
+    const successMessage = 'Conta criada com sucesso. Agora entre para reservar.';
+    setNotice(successMessage);
+    return successMessage;
   }
   function login(identifierValue: string, password: string) {
     const identifier = identifierValue.trim().toLowerCase();
